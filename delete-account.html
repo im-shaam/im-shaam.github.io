@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account & Data Deletion | Playzo: All in 1 Mini Games</title>
+  <meta name="description" content="Request permanent account and data deletion for Playzo: All in 1 Mini Games in compliance with Google Play Data Safety.">
+  <meta name="keywords" content="Playzo, Playzo All in 1 Mini Games, Arrow Go, Block Blast Pro, Brain Quiz, Ludo Master, Coin Catcher, Memory Match, Dino Run, Offline Mini Games">
+  <meta name="author" content="Playzo Gaming Studio">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://im-shaam.github.io/delete-account.html">
+  <link rel="icon" type="image/png" href="/assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="pz-nav">
+    <div class="pz-nav-inner">
+      <a class="pz-brand" href="/">
+        <img src="/assets/icon.png" alt="Playzo Logo" class="pz-brand-logo">
+        <div>
+          <span class="pz-brand-name">PLAYZO</span>
+          <span class="pz-brand-sub">All in 1 Mini Games</span>
+        </div>
+      </a>
+      <nav class="pz-links" aria-label="Main navigation">
+        <a href="/">Games</a>
+        <a href="/guides.html">Game Guides</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/delete-account.html" class="active">Delete Account</a>
+        <a href="/terms.html">Terms</a>
+        <a href="/vip.html">VIP Pass</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pz-container">
+    
+    <article class="pz-doc">
+      <h1>Account &amp; Data Deletion Request</h1>
+      <div class="pz-meta">Google Play Data Safety &amp; Apple App Store Privacy Compliance</div>
+      <p>At <strong>Playzo: All in 1 Mini Games</strong>, you have full ownership and control over your player data.</p>
+
+      <div class="pz-danger-box">
+        <h3>What Happens When You Delete Your Account?</h3>
+        <ul>
+          <li>Your registered player profile, username, and uploaded avatar are erased</li>
+          <li>Your cloud high scores, XP, stars, and level progressions are purged</li>
+          <li>Your leaderboard ranking and virtual Coinz ledger are permanently removed</li>
+        </ul>
+        <p><strong>This action is permanent and cannot be undone.</strong></p>
+      </div>
+
+      <h2>Method 1: Instant In-App Deletion (Recommended)</h2>
+      <ol>
+        <li>Open <strong>Playzo</strong> on your phone.</li>
+        <li>Tap the <strong>Profile</strong> tab.</li>
+        <li>Scroll to <strong>Account &amp; Data Safety</strong> and tap <strong>Delete Account &amp; Data</strong>.</li>
+      </ol>
+
+      <h2>Method 2: Web Deletion Request Form</h2>
+      <form id="pz-del-form">
+        <div class="pz-form-group">
+          <label class="pz-form-label" for="del-user">Registered Username or Player ID *</label>
+          <input class="pz-input" id="del-user" type="text" placeholder="e.g. Player_4821" required>
+        </div>
+        <div class="pz-form-group">
+          <label class="pz-form-label" for="del-email">Contact Email Address *</label>
+          <input class="pz-input" id="del-email" type="email" placeholder="you@example.com" required>
+        </div>
+        <div class="pz-form-group">
+          <label class="pz-form-label" for="del-reason">Reason for Deletion (Optional)</label>
+          <input class="pz-input" id="del-reason" type="text" placeholder="Optional reason">
+        </div>
+        <button class="pz-btn-danger" type="submit">Submit Account Deletion Request</button>
+      </form>
+
+      <div id="del-success" style="display:none;margin-top:18px;padding:16px;border-radius:12px;background:rgba(16,185,129,0.15);border:1px solid #10B981;color:#A7F3D0;">
+        <strong>Request Prepared:</strong> Send the opened email draft to <a href="mailto:playzogaming@gmail.com">playzogaming@gmail.com</a>. We will permanently delete your server records within 48 business hours.
+      </div>
+    </article>
+    <script>
+      document.getElementById('pz-del-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        var user = document.getElementById('del-user').value;
+        var email = document.getElementById('del-email').value;
+        var reason = document.getElementById('del-reason').value || 'User account deletion request';
+        var subject = encodeURIComponent('Playzo Account Deletion Request: ' + user);
+        var body = encodeURIComponent(
+          'Please delete my Playzo player account and all associated cloud data.\n\n' +
+          'Player Username / ID: ' + user + '\n' +
+          'Contact Email: ' + email + '\n' +
+          'Reason: ' + reason + '\n\n' +
+          'I confirm this deletion is permanent and cannot be undone.'
+        );
+        window.location.href = 'mailto:playzogaming@gmail.com?subject=' + subject + '&body=' + body;
+        document.getElementById('pz-del-form').style.display = 'none';
+        document.getElementById('del-success').style.display = 'block';
+      });
+    </script>
+  </main>
+
+  <footer class="pz-footer">
+    <p>&copy; 2026 <strong>Playzo: All in 1 Mini Games</strong>. All rights reserved.</p>
+    <p class="pz-footer-links">
+      <a href="/">Games</a> &bull;
+      <a href="/guides.html">Game Guides</a> &bull;
+      <a href="/privacy.html">Privacy Policy</a> &bull;
+      <a href="/delete-account.html">Delete Account</a> &bull;
+      <a href="/terms.html">Terms of Service</a> &bull;
+      <a href="/vip.html">VIP Pass</a> &bull;
+      <a href="mailto:playzogaming@gmail.com">Support</a>
+    </p>
+  </footer>
+</body>
+</html>
