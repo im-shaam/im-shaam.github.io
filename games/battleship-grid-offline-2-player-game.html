@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Battleship Grid: Free No WiFi Naval Deduction Game Guide</title>
+  <meta name="description" content="Master Battleship-style offline grid guessing! Learn checkerboard parity search, target-tracking sweeps, sneaky ship placement, and winning probability.">
+  <meta name="author" content="Playzo Gaming Studio">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://im-shaam.github.io/games/battleship-grid-offline-2-player-game.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Battleship Grid: Free No WiFi Naval Deduction Game Guide">
+  <meta property="og:description" content="Master Battleship-style offline grid guessing! Learn checkerboard parity search, target-tracking sweeps, sneaky ship placement, and winning probability.">
+  <meta property="og:url" content="https://im-shaam.github.io/games/battleship-grid-offline-2-player-game.html">
+  <meta property="og:image" content="https://im-shaam.github.io/assets/icon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Battleship Grid: Free No WiFi Naval Deduction Game Guide">
+  <meta name="twitter:description" content="Master Battleship-style offline grid guessing! Learn checkerboard parity search, target-tracking sweeps, sneaky ship placement, and winning probability.">
+  <meta name="twitter:image" content="https://im-shaam.github.io/assets/icon.png">
+  <link rel="icon" type="image/png" href="/assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/playzo-download.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Battleship Grid: Free No WiFi Fleet Deduction & Placement Tips",
+      "description": "Master Battleship-style offline grid guessing! Learn checkerboard parity search, target-tracking sweeps, sneaky ship placement, and winning probability.",
+      "author": {
+        "@type": "Organization",
+        "name": "Playzo Gaming Studio"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Playzo Gaming Studio",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://im-shaam.github.io/assets/icon.png"
+        }
+      },
+      "datePublished": "2026-11-26",
+      "dateModified": "2026-12-29",
+      "image": "https://im-shaam.github.io/assets/icon.png",
+      "mainEntityOfPage": "https://im-shaam.github.io/games/battleship-grid-offline-2-player-game.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://im-shaam.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "50 Free No WiFi Games",
+          "item": "https://im-shaam.github.io/no-wifi-games.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Battleship Grid",
+          "item": "https://im-shaam.github.io/games/battleship-grid-offline-2-player-game.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does checkerboard shooting mean in Battleship?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Treat the 10×10 grid like a chessboard and fire only on every other alternating square while hunting—guaranteeing you can still hit every ship of length 2 or larger while skipping 50 wasted shots."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should ships touch each other during placement?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No—spacing ships apart keeps an enemy's lucky follow-up sweep around a Hit from accidentally stumbling straight onto a second ship."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Battleship good offline on a flight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes! Zero WiFi needed, tiny battery drain, and smooth short 5-minute battles."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What deduction game is ready right inside Playzo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Play Arrow Go (100 logic mazes) and Tic Tac Toe inside Playzo completely free with no WiFi."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "Playzo: No WiFi Offline Games",
+      "operatingSystem": "Android",
+      "applicationCategory": "GameApplication",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.playzo.app&pcampaignid=web_share",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="has-sticky-cta">
+  <header class="pz-nav">
+    <div class="pz-nav-inner">
+      <a class="pz-brand" href="/">
+        <img src="/assets/icon.png" alt="Playzo Logo" class="pz-brand-logo">
+        <div>
+          <span class="pz-brand-name">PLAYZO</span>
+          <span class="pz-brand-sub">No WiFi Offline Games</span>
+        </div>
+      </a>
+      <nav class="pz-links" aria-label="Main navigation">
+        <a href="/">Games</a>
+        <a href="/no-wifi-games.html" class="active">50 Free Games</a>
+        <a href="/guides.html">Guides</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/vip.html">VIP Pass</a>
+        <a href="https://play.google.com/store/apps/details?id=com.playzo.app&amp;pcampaignid=web_share" data-playzo-download="true" rel="noopener noreferrer" class="pz-cta-nav">Download App</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pz-container">
+    <nav class="pz-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>&rsaquo;</span><a href="/no-wifi-games.html">50 Free No WiFi Games</a><span>&rsaquo;</span>Battleship Grid
+    </nav>
+
+    <article class="pz-doc">
+      <span class="pz-post-badge">&#9875; &nbsp;Free No-WiFi Game Guide &bull; Board Games</span>
+      <h1>Battleship Grid: Free No WiFi Fleet Deduction & Placement Tips</h1>
+      <div class="pz-meta">By Playzo Gaming Studio &bull; Published November 26, 2026 &bull; 5 min read &bull; Board Games</div>
+
+      <div class="pz-cta-banner">
+        <div class="pz-cta-banner-info">
+          <img src="/assets/icon.png" alt="Playzo: No WiFi Offline Games App Icon">
+          <div>
+            <h3>Love Smart Offline Deduction Games?</h3>
+            <p>Download Playzo on Google Play for Arrow Go, Ludo Master, Tic Tac Toe, and 9 more free no-WiFi games.</p>
+            <span class="pz-cta-banner-note">&#9889; Mobile tap opens the Google Play Store app directly</span>
+          </div>
+        </div>
+        <a class="pz-btn pz-btn-play" href="https://play.google.com/store/apps/details?id=com.playzo.app&amp;pcampaignid=web_share" data-playzo-download="true" rel="noopener noreferrer">Download Free on Play Store &rarr;</a>
+      </div>
+
+      <div class="pz-facts-grid">
+        <div class="pz-fact"><span class="pz-fact-label">Style</span><span class="pz-fact-val">Hidden Fleet Grid Guessing</span></div>
+        <div class="pz-fact"><span class="pz-fact-label">Session</span><span class="pz-fact-val">3–8 min / match</span></div>
+        <div class="pz-fact"><span class="pz-fact-label">Players</span><span class="pz-fact-val">Solo AI or 2P Local</span></div>
+        <div class="pz-fact"><span class="pz-fact-label">Grid</span><span class="pz-fact-val">10×10 Coordinate Ocean</span></div>
+        <div class="pz-fact"><span class="pz-fact-label">Best For</span><span class="pz-fact-val">Tactical deduction &amp; kids</span></div>
+        <div class="pz-fact"><span class="pz-fact-label">Wi-Fi Needed</span><span class="pz-fact-val">No (pass-device or AI)</span></div>
+      </div>
+
+      <p>Every classroom notebook eventually sprouted two 10×10 squares for calling out <em>'B4… Hit!… Sunk!'</em> Modern offline <strong>Battleship-style fleet grid</strong> apps bring crisp animated splashes, smart AI fleets, and hidden handoff screens for zero-WiFi travel duels.</p>
+      <p>Quit firing wildly in blind clusters—applying simple <strong>checkerboard parity</strong> immediately slashes the number of shots needed to sink every ship nearly in half!</p>
+
+      <div class="pz-toc">
+        <div class="pz-toc-title">Inside this guide</div>
+        <ul>
+          <li><a href="#how-it-works">1. How this no-WiFi game works</a></li>
+          <li><a href="#why-offline">2. Why it shines offline</a></li>
+          <li><a href="#strategy">3. Winning tips &amp; strategy</a></li>
+          <li><a href="#cheat-sheet">4. Quick reference table</a></li>
+          <li><a href="#mistakes">5. Common mistakes to avoid</a></li>
+          <li><a href="#pros-cons">6. Honest pros &amp; cons</a></li>
+          <li><a href="#faq">7. Frequently asked questions</a></li>
+        </ul>
+      </div>
+
+      <h2 id="how-it-works">1. How Battleship Grid Works</h2>
+      <ul>
+        <li>Both players secretly place a fleet of ships (lengths typically <code>5, 4, 3, 3, 2</code>) horizontally or vertically inside their 10×10 grid.</li>
+        <li>Alternate firing shots onto target coordinates (<code>A1–J10</code>) to score Hits or Misses.</li>
+        <li>Sinking every square occupied by a ship announces it destroyed; clear the full opposing fleet first to win.</li>
+      </ul>
+
+      <h2 id="why-offline">2. Why Battleship Grid Shines Without WiFi</h2>
+      <p>Grid state matrices run instantaneously offline, making naval deduction a crisp zero-data option for flights, rainy afternoons, and pass-and-play family games.</p>
+
+      <h2 id="strategy">3. Winning Tips &amp; Practical Strategy</h2>
+      <h3>1. Fire Strictly in a Checkerboard Pattern (Hunt Mode)</h3>
+      <p>Even the tiniest ship in classic fleets (length <code>2</code>) <em>must</em> cover one light square and one dark square on a chessboard overlay! Firing exclusively on alternating diagonal squares cuts maximum ocean shots from 100 straight down to 50 without ever risking missing a single ship.</p>
+      <h3>2. Switch to High-Spacing Parity While the Big 5-Ship Survives</h3>
+      <p>As long as the 5-cell Carrier sits un-sunk, firing every 4th–5th square across the open middle finds huge ships ridiculously fast before tightening down to catch the 2-cell Patrol Boat.</p>
+      <h3>3. Prioritize Center Grid Squares Statistically</h3>
+      <p>Because long ships have far more legal ways to pass through the center than cramped corners, central shots carry dramatically higher hit probability during early scouting.</p>
+      <h3>4. Hide Your Own Fleet Asymmetrically (Skip Obvious Walls)</h3>
+      <p>Humans overwhelmingly park ships neatly stacked along edges or touching corners. Space ships unpredictably across off-center diagonals, keep them separated from each other so splash follow-ups don't snag two at once, and sneak one small 2-ship vertically near an odd mid-lane.</p>
+
+      <div class="pz-tip-box">
+        <strong>Pro Tip:</strong> Always trace a cross (<code>Up, Down, Left, Right</code>) the instant you score a Hit—resist wasting hunt shots elsewhere until that wounded ship sleeps on the seabed!
+      </div>
+
+      <div class="pz-cta-mid">
+        <h3>Want 12+ Free No-WiFi Games in One Tiny App?</h3>
+        <p>Play Arrow Go, Block Blast Pro, Ludo Master (AI &amp; 2&ndash;4P local), Brain Quiz, Dino Run, Coin Catcher, Crazy Car Racing, and more&mdash;offline anytime.</p>
+        <a class="pz-btn pz-btn-gold" href="https://play.google.com/store/apps/details?id=com.playzo.app&amp;pcampaignid=web_share" data-playzo-download="true" rel="noopener noreferrer">Get Playzo Free on Google Play &rarr;</a>
+      </div>
+
+      <h2 id="cheat-sheet">4. Smart Battleship Search Modes</h2>
+      <div class="pz-table-wrap">
+        <table class="pz-table">
+          <thead>
+            <tr><th>Mode</th><th>Shot Pattern</th><th>Why It Saves Turns</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Hunt (Early)</td><td>Center-weighted alternating diagonals</td><td>Never wastes adjacent squares searching</td></tr>
+            <tr><td>Carrier Sweep</td><td>Wider spaced diagonal lanes</td><td>Snags giant 5- and 4-cell ships fast</td></tr>
+            <tr><td>Target (After Hit)</td><td>Strict adjacent orthogonal cross</td><td>Confirms orientation and finishes ship fast</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="mistakes">5. Common Mistakes to Avoid</h2>
+      <ul>
+        <li>Shooting messy random adjacent squares while still hunting.</li>
+        <li>Clustering all your own ships neatly side-by-side touching each other.</li>
+        <li>Stacking fleets predictably along the outer border walls.</li>
+        <li>Forgetting which ship lengths are still alive before tightening search spacing.</li>
+      </ul>
+
+      <h2 id="pros-cons">6. Honest Pros &amp; Cons</h2>
+      <div class="pz-pros-cons">
+        <div class="pz-pc-box pros">
+          <h3>&#10003; What Players Love</h3>
+          <ul>
+            <li>Clean thrilling hit-or-miss tension great for every age</li>
+            <li>Fun pass-and-play family rivalry with zero physical pegs to lose</li>
+            <li>Simple probability rules feel genuinely empowering</li>
+            <li>100% offline with instant match resets</li>
+          </ul>
+        </div>
+        <div class="pz-pc-box cons">
+          <h3>&#10007; Worth Knowing</h3>
+          <ul>
+            <li>Late game hunting for the lone 2-tile ship can drag slightly</li>
+            <li>Pass-and-play requires briefly looking away during turn switches</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pz-faq" id="faq">
+        <h2>7. Frequently Asked Questions</h2>
+        <div class="pz-faq-item">
+          <h3>What does checkerboard shooting mean in Battleship?</h3>
+          <p>Treat the 10×10 grid like a chessboard and fire only on every other alternating square while hunting—guaranteeing you can still hit every ship of length 2 or larger while skipping 50 wasted shots.</p>
+        </div>
+        <div class="pz-faq-item">
+          <h3>Should ships touch each other during placement?</h3>
+          <p>No—spacing ships apart keeps an enemy's lucky follow-up sweep around a Hit from accidentally stumbling straight onto a second ship.</p>
+        </div>
+        <div class="pz-faq-item">
+          <h3>Is Battleship good offline on a flight?</h3>
+          <p>Yes! Zero WiFi needed, tiny battery drain, and smooth short 5-minute battles.</p>
+        </div>
+        <div class="pz-faq-item">
+          <h3>What deduction game is ready right inside Playzo?</h3>
+          <p>Play Arrow Go (100 logic mazes) and Tic Tac Toe inside Playzo completely free with no WiFi.</p>
+        </div>
+      </div>
+
+      <div class="pz-cta-banner" style="margin-top:28px;">
+        <div class="pz-cta-banner-info">
+          <img src="/assets/icon.png" alt="Playzo App Icon">
+          <div>
+            <h3>Ready to Play Free Offline Games Anytime?</h3>
+            <p>Install <strong>Playzo: No WiFi Offline Games</strong> once on Android and keep 12+ lightweight puzzle, board, trivia, racing, and arcade games ready in airplane mode.</p>
+            <span class="pz-cta-banner-note">&#10004; Free download &bull; No real-money gambling &bull; Direct Play Store link</span>
+          </div>
+        </div>
+        <a class="pz-btn pz-btn-play" href="https://play.google.com/store/apps/details?id=com.playzo.app&amp;pcampaignid=web_share" data-playzo-download="true" rel="noopener noreferrer">Open in Play Store &rarr;</a>
+      </div>
+
+      <div class="pz-author-box">
+        <img src="/assets/icon.png" alt="Playzo Gaming Studio">
+        <p><strong>Written by Playzo Gaming Studio.</strong> We test and design lightweight mobile games built to launch fast with zero WiFi. Browse all <a href="/no-wifi-games.html">50 free no-WiFi game guides</a> or reach us at <a href="mailto:playzogaminginfo@gmail.com">playzogaminginfo@gmail.com</a>.</p>
+      </div>
+    </article>
+
+    <section class="pz-related">
+      <h2>More Free No-WiFi Game Guides</h2>
+      <div class="pz-related-grid">
+        <a class="pz-related-card" href="/games/minesweeper-no-wifi-logic-game.html">
+          <span>Number &amp; Logic</span>
+          <strong>Minesweeper</strong>
+          <small>Master Minesweeper free offline with zero guessing panic. Learn the classic 1-2-1 rule, 1-2-2...</small>
+        </a>
+        <a class="pz-related-card" href="/games/connect-four-offline-2-player-game.html">
+          <span>Board Games</span>
+          <strong>Connect Four</strong>
+          <small>Play Connect Four offline vs AI or 2-player local. Master center-column dominance, odd/even r...</small>
+        </a>
+        <a class="pz-related-card" href="/games/sudoku-no-wifi-free-game.html">
+          <span>Number &amp; Logic</span>
+          <strong>Sudoku</strong>
+          <small>Deep guide to Sudoku, the king of free no WiFi logic games. Learn scanning, hidden singles, n...</small>
+        </a>
+        <a class="pz-related-card" href="/arrow-go-guide.html">
+          <span>Official Playzo Guide</span>
+          <strong>Arrow Go Strategy</strong>
+          <small>Learn crisp spatial deduction inside Playzo.</small>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="pz-sticky-cta" aria-label="Quick app download bar">
+    <div class="pz-sticky-left">
+      <img src="/assets/icon.png" alt="Playzo">
+      <div>
+        <strong>Playzo Offline Games</strong>
+        <span>12+ Free &bull; No WiFi Needed</span>
+      </div>
+    </div>
+    <a class="pz-btn pz-btn-play" href="https://play.google.com/store/apps/details?id=com.playzo.app&amp;pcampaignid=web_share" data-playzo-download="true" rel="noopener noreferrer">Get App</a>
+  </div>
+
+  <footer class="pz-footer">
+    <p>&copy; 2026 <strong>Playzo: No WiFi Offline Games</strong>. All rights reserved.</p>
+    <p class="pz-footer-links">
+      <a href="/">Games</a> &bull;
+      <a href="/no-wifi-games.html">50 Free Games</a> &bull;
+      <a href="/guides.html">Game Guides</a> &bull;
+      <a href="/about.html">About Us</a> &bull;
+      <a href="/contact.html">Contact</a> &bull;
+      <a href="/disclaimer.html">Disclaimer</a> &bull;
+      <a href="/privacy.html">Privacy Policy</a> &bull;
+      <a href="/delete-account.html">Delete Account</a> &bull;
+      <a href="/terms.html">Terms of Service</a> &bull;
+      <a href="/vip.html">VIP Pass</a> &bull;
+      <a href="https://play.google.com/store/apps/details?id=com.playzo.app&amp;pcampaignid=web_share" data-playzo-download="true" rel="noopener noreferrer">Download App</a>
+    </p>
+  </footer>
+</body>
+</html>

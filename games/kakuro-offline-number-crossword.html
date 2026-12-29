@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kakuro: Free No WiFi Cross-Sum Number Puzzle Guide</title>
+  <meta name="description" content="Learn Kakuro (cross-sums), the beloved offline number crossword puzzle. Master unique sum combinations, magic anchors, and zero-guess logic.">
+  <meta name="author" content="Playzo Gaming Studio">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://im-shaam.github.io/games/kakuro-offline-number-crossword.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Kakuro: Free No WiFi Cross-Sum Number Puzzle Guide">
+  <meta property="og:description" content="Learn Kakuro (cross-sums), the beloved offline number crossword puzzle. Master unique sum combinations, magic anchors, and zero-guess logic.">
+  <meta property="og:url" content="https://im-shaam.github.io/games/kakuro-offline-number-crossword.html">
+  <meta property="og:image" content="https://im-shaam.github.io/assets/icon.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Kakuro: Free No WiFi Cross-Sum Number Puzzle Guide">
+  <meta name="twitter:description" content="Learn Kakuro (cross-sums), the beloved offline number crossword puzzle. Master unique sum combinations, magic anchors, and zero-guess logic.">
+  <meta name="twitter:image" content="https://im-shaam.github.io/assets/icon.png">
+  <link rel="icon" type="image/png" href="/assets/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/playzo-download.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Kakuro: Free No WiFi Number Crossword Game & Sum Cheat Sheet",
+      "description": "Learn Kakuro (cross-sums), the beloved offline number crossword puzzle. Master unique sum combinations, magic anchors, and zero-guess logic.",
+      "author": {
+        "@type": "Organization",
+        "name": "Playzo Gaming Studio"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Playzo Gaming Studio",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://im-shaam.github.io/assets/icon.png"
+        }
+      },
+      "datePublished": "2026-12-12",
+      "dateModified": "2026-12-29",
+      "image": "https://im-shaam.github.io/assets/icon.png",
+      "mainEntityOfPage": "https://im-shaam.github.io/games/kakuro-offline-number-crossword.html"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://im-shaam.github.io/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "50 Free No WiFi Games",
+          "item": "https://im-shaam.github.io/no-wifi-games.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Kakuro",
+          "item": "https://im-shaam.github.io/games/kakuro-offline-number-crossword.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are digits allowed to repeat in the same Kakuro row?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They can repeat across separate white runs divided by black clue squares, but never inside the same single contiguous sum run."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use 0 in Kakuro?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No—standard Kakuro uses only digits 1 through 9."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do Kakuro fans recommend starting with 3, 4, 16, and 17?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because those 2-cell sums each have only one unique combination of digits, making crossings lock quickly with zero guessing."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What offline Playzo game offers similarly rewarding logic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Try Arrow Go inside Playzo for 100 zero-guessing offline puzzle stages plus 11 other free mini games."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "MobileApplication",
+      "name": "Playzo: No WiFi Offline Games",
+      "operatingSystem": "Android",
+      "applicationCategory": "GameApplication",
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.playzo.app&pcampaignid=web_share",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body class="has-sticky-cta">
+  <header class="pz-nav">
+    <div class="pz-nav-inner">
+      <a class="pz-brand" href="/">
+        <img src="/assets/icon.png" alt="Playzo Logo" class="pz-brand-logo">
+        <div>
+          <span class="pz-brand-name">PLAYZO</span>
+          <span class="pz-brand-sub">No WiFi Offline Games</span>
+        </div>
+      </a>
+      <nav class="pz-links" aria-label="Main navigation">
+        <a href="/">Games</a>
+        <a href="/no-wifi-games.html" class="active">50 Free Games</a>
+        <a href="/guides.html">Guides</a>
+        <a href="/about.html">About</a>
+        <a href="/contact.html">Contact</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="/vip.html">VIP Pass</a>
+        <a href="https://play.google.com/store/apps/details?id=com.playzo.app&amp;pcampaignid=web_share" data-playzo-download="true" rel="noopener noreferrer" class="pz-cta-nav">Download App</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pz-container">
+    <nav class="pz-breadcrumb" aria-label="Breadcrumb">
+      <a href="/">Home</a><span>&rsaquo;</span><a href="/no-wifi-games.html">50 Free No WiFi Games</a><span>&rsaquo;</span>Kakuro
+    </nav>
+
+    <article class="pz-doc">
+      <span class="pz-post-badge">&#10134; &nbsp;Free No-WiFi Game Guide &bull; Number &amp; Logic</span>
+      <h1>Kakuro: Free No WiFi Number Crossword Game & Sum Cheat Sheet</h1>
+      <div class="pz-meta">By Playzo Gaming Studio &bull; Published December 12, 2026 &bull; 6 min read &bull; Number &amp; Logic</div>
+
+      <div class="pz-cta-banner">
+        <div class="pz-cta-banner-info">
+          <img src="/assets/icon.png" alt="Playzo: No WiFi Offline Games App Icon">
+          <div>
+            <h3>Enjoy Deep Number &amp; Logic Games Offline?</h3>
+            <p>Play Arrow Go, Block Blast Pro, Brain Quiz, and 9 more free no-WiFi games in Playzo on Android.</p>
+            <span class="pz-cta-banner-note">&#9889; Mobile tap opens the Google Play Store app directly</span>
+          </div>
+        </div>
+        <a class="pz-btn pz-btn-play" href="https://play.google.com/store/apps/details?id=com.playzo.app&amp;pcampaignid=web_share" data-playzo-download="true" rel="noopener noreferrer">Download Free on Play Store &rarr;</a>
+      </div>
+
+      <div class="pz-facts-grid">
+        <div class="pz-fact"><span class="pz-fact-label">Style</span><span class="pz-fact-val">Cross-Sum Number Grid</span></div>
+        <div class="pz-fact"><span class="pz-fact-label">Session</span><span class="pz-fact-val">5–20 min / puzzle</span></div>
+        <div class="pz-fact"><span class="pz-fact-label">Players</span><span class="pz-fact-val">Solo Offline</span></div>
+        <div class="pz-fact"><span class="pz-fact-label">Digits</span><span class="pz-fact-val">1–9 (no repeats per run)</span></div>
+        <div class="pz-fact"><span class="pz-fact-label">Best For</span><span class="pz-fact-val">Dedicated puzzle lovers</span></div>
+        <div class="pz-fact"><span class="pz-fact-label">Wi-Fi Needed</span><span class="pz-fact-val">No (pure local boards)</span></div>
+      </div>
+
+      <p>Picture a classic crossword where clues are target sums instead of words, and squares hold digits 1 through 9 instead of letters—that is <strong>Kakuro</strong> (Cross-Sums). Quietly adored by lifelong logic fans, Kakuro delivers rich deductive chains that keep long international flights flying past.</p>
+      <p>Once you recognize just a handful of <em>unique sum combinations</em> (like <code>3 = 1+2</code> or <code>17 = 8+9</code>), blank Kakuro grids unlock with thrilling speed.</p>
+
+      <div class="pz-toc">
+        <div class="pz-toc-title">Inside this guide</div>
+        <ul>
+          <li><a href="#how-it-works">1. How this no-WiFi game works</a></li>
+          <li><a href="#why-offline">2. Why it shines offline</a></li>
+          <li><a href="#strategy">3. Winning tips &amp; strategy</a></li>
+          <li><a href="#cheat-sheet">4. Quick reference table</a></li>
+          <li><a href="#mistakes">5. Common mistakes to avoid</a></li>
+          <li><a href="#pros-cons">6. Honest pros &amp; cons</a></li>
+          <li><a href="#faq">7. Frequently asked questions</a></li>
+        </ul>
+      </div>
+
+      <h2 id="how-it-works">1. How Kakuro Works</h2>
+      <ul>
+        <li>Fill every white square with a digit from <code>1</code> through <code>9</code>.</li>
+        <li>Clues split diagonally inside black squares: upper-right sums control the horizontal run to the right; lower-left sums control the vertical run straight below.</li>
+        <li>No digit can repeat inside any single contiguous horizontal or vertical sum run.</li>
+        <li>Every crossing intersection must satisfy both its horizontal and vertical clue totals simultaneously.</li>
+      </ul>
+
+      <h2 id="why-offline">2. Why Kakuro Shines Without WiFi</h2>
+      <p>Like classic newspaper crosswords and Sudoku, Kakuro puzzles require zero server connections, zero timers, and near-zero battery consumption—perfect for relaxing offline focus.</p>
+
+      <h2 id="strategy">3. Winning Tips &amp; Practical Strategy</h2>
+      <h3>1. Memorize the Instant Unique Combinations</h3>
+      <p>Certain sums allow only <strong>one single set of digits</strong>: in 2 cells, <code>3 = {1,2}</code>, <code>4 = {1,3}</code>, <code>16 = {7,9}</code>, and <code>17 = {8,9}</code>. In 3 cells, <code>6 = {1,2,3}</code>, <code>7 = {1,2,4}</code>, <code>23 = {6,8,9}</code>, and <code>24 = {7,8,9}</code>. Hunt these anchor runs first on every grid!</p>
+      <h3>2. Resolve Intersections by Shared Digit Overlap</h3>
+      <p>The heart of Kakuro lives at crossings. If a horizontal <code>3</code> (<code>{1,2}</code>) intersects a vertical <code>16</code> (<code>{7,9}</code>), wait—check your math! A valid crossing immediately locks the single common digit shared by both unique sets.</p>
+      <h3>3. Keep Scratch Notes Inside Ambiguous 4-Cell Runs</h3>
+      <p>Medium runs like <code>15</code> in 3 cells allow multiple valid combos. Lightly mark candidate digits and wipe out impossible values the moment a crossing eliminates one option.</p>
+      <h3>4. Eliminate Already-Used Digits From Parallel Lines</h3>
+      <p>Because repeats are strictly forbidden inside a run, locking a <code>9</code> inside one cell immediately frees neighboring squares from <code>9</code> combinations—watch how quickly high-sum runs narrow down once <code>9</code> and <code>8</code> sit placed.</p>
+      <h3>5. Solve From Extreme High/Low Corners Inward</h3>
+      <p>Just like crosswords, tight extreme sums (<code>3</code>, <code>4</code>, <code>16</code>, <code>17</code>, <code>23</code>, <code>24</code>) hug outer edges and corners, providing your safest opening foothold before working inward.</p>
+
+      <div class="pz-tip-box">
+        <strong>Pro Tip:</strong> Bookmark this tiny cheat sheet mentally: <strong>Low extremes use 1–4; High extremes use 6–9.</strong> Recognizing that split immediately prevents wasting mental energy on impossible digits like 5.
+      </div>
+
+      <div class="pz-cta-mid">
+        <h3>Want 12+ Free No-WiFi Games in One Tiny App?</h3>
+        <p>Play Arrow Go, Block Blast Pro, Ludo Master (AI &amp; 2&ndash;4P local), Brain Quiz, Dino Run, Coin Catcher, Crazy Car Racing, and more&mdash;offline anytime.</p>
+        <a class="pz-btn pz-btn-gold" href="https://play.google.com/store/apps/details?id=com.playzo.app&amp;pcampaignid=web_share" data-playzo-download="true" rel="noopener noreferrer">Get Playzo Free on Google Play &rarr;</a>
+      </div>
+
+      <h2 id="cheat-sheet">4. Must-Know Unique Kakuro Sum Anchors</h2>
+      <div class="pz-table-wrap">
+        <table class="pz-table">
+          <thead>
+            <tr><th>Cells</th><th>Target Sum</th><th>Only Possible Digits</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2 cells</td><td>3 / 4</td><td>{1, 2} / {1, 3}</td></tr>
+            <tr><td>2 cells</td><td>16 / 17</td><td>{7, 9} / {8, 9}</td></tr>
+            <tr><td>3 cells</td><td>6 / 7</td><td>{1, 2, 3} / {1, 2, 4}</td></tr>
+            <tr><td>3 cells</td><td>23 / 24</td><td>{6, 8, 9} / {7, 8, 9}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="mistakes">5. Common Mistakes to Avoid</h2>
+      <ul>
+        <li>Reading a vertical clue sum as horizontal across a split black diagonal cell.</li>
+        <li>Accidentally repeating the same digit twice in a long 5-cell run.</li>
+        <li>Starting in neutral mid-sum clues (like <code>10</code> in 2 cells) instead of unique extremes.</li>
+        <li>Forgetting to update pencil options along the crossing perpendicular run.</li>
+      </ul>
+
+      <h2 id="pros-cons">6. Honest Pros &amp; Cons</h2>
+      <div class="pz-pros-cons">
+        <div class="pz-pc-box pros">
+          <h3>&#10003; What Players Love</h3>
+          <ul>
+            <li>Blends satisfying crossword intersections with sharp number logic</li>
+            <li>Pure offline chill puzzle with zero time pressure</li>
+            <li>Unique sum anchors reward pattern familiarity rapidly</li>
+            <li>Rich multi-step 'aha!' moments on larger boards</li>
+          </ul>
+        </div>
+        <div class="pz-pc-box cons">
+          <h3>&#10007; Worth Knowing</h3>
+          <ul>
+            <li>Steeper initial learning curve than plain Sudoku or Word Search</li>
+            <li>Diagonal split clue numbers can look small on tiny phone screens</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pz-faq" id="faq">
+        <h2>7. Frequently Asked Questions</h2>
+        <div class="pz-faq-item">
+          <h3>Are digits allowed to repeat in the same Kakuro row?</h3>
+          <p>They can repeat across separate white runs divided by black clue squares, but never inside the same single contiguous sum run.</p>
+        </div>
+        <div class="pz-faq-item">
+          <h3>Can I use 0 in Kakuro?</h3>
+          <p>No—standard Kakuro uses only digits 1 through 9.</p>
+        </div>
+        <div class="pz-faq-item">
+          <h3>Why do Kakuro fans recommend starting with 3, 4, 16, and 17?</h3>
+          <p>Because those 2-cell sums each have only one unique combination of digits, making crossings lock quickly with zero guessing.</p>
+        </div>
+        <div class="pz-faq-item">
+          <h3>What offline Playzo game offers similarly rewarding logic?</h3>
+          <p>Try Arrow Go inside Playzo for 100 zero-guessing offline puzzle stages plus 11 other free mini games.</p>
+        </div>
+      </div>
+
+      <div class="pz-cta-banner" style="margin-top:28px;">
+        <div class="pz-cta-banner-info">
+          <img src="/assets/icon.png" alt="Playzo App Icon">
+          <div>
+            <h3>Ready to Play Free Offline Games Anytime?</h3>
+            <p>Install <strong>Playzo: No WiFi Offline Games</strong> once on Android and keep 12+ lightweight puzzle, board, trivia, racing, and arcade games ready in airplane mode.</p>
+            <span class="pz-cta-banner-note">&#10004; Free download &bull; No real-money gambling &bull; Direct Play Store link</span>
+          </div>
+        </div>
+        <a class="pz-btn pz-btn-play" href="https://play.google.com/store/apps/details?id=com.playzo.app&amp;pcampaignid=web_share" data-playzo-download="true" rel="noopener noreferrer">Open in Play Store &rarr;</a>
+      </div>
+
+      <div class="pz-author-box">
+        <img src="/assets/icon.png" alt="Playzo Gaming Studio">
+        <p><strong>Written by Playzo Gaming Studio.</strong> We test and design lightweight mobile games built to launch fast with zero WiFi. Browse all <a href="/no-wifi-games.html">50 free no-WiFi game guides</a> or reach us at <a href="mailto:playzogaminginfo@gmail.com">playzogaminginfo@gmail.com</a>.</p>
+      </div>
+    </article>
+
+    <section class="pz-related">
+      <h2>More Free No-WiFi Game Guides</h2>
+      <div class="pz-related-grid">
+        <a class="pz-related-card" href="/games/sudoku-no-wifi-free-game.html">
+          <span>Number &amp; Logic</span>
+          <strong>Sudoku</strong>
+          <small>Deep guide to Sudoku, the king of free no WiFi logic games. Learn scanning, hidden singles, n...</small>
+        </a>
+        <a class="pz-related-card" href="/games/kenken-calcudoku-offline-math-game.html">
+          <span>Number &amp; Logic</span>
+          <strong>KenKen (Calcudoku)</strong>
+          <small>Master KenKen / Calcudoku—a brilliant free no WiFi math logic puzzle combining Sudoku grids w...</small>
+        </a>
+        <a class="pz-related-card" href="/games/crossword-puzzle-offline-free-game.html">
+          <span>Word &amp; Trivia</span>
+          <strong>Crossword Puzzles</strong>
+          <small>Solve daily-style crosswords offline without WiFi. Master fill-in-the-blank clues, tense matc...</small>
+        </a>
+        <a class="pz-related-card" href="/arrow-go-guide.html">
+          <span>Official Playzo Guide</span>
+          <strong>Arrow Go Strategy</strong>
+          <small>Learn clean chain-deduction habits in Playzo.</small>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="pz-sticky-cta" aria-label="Quick app download bar">
+    <div class="pz-sticky-left">
+      <img src="/assets/icon.png" alt="Playzo">
+      <div>
+        <strong>Playzo Offline Games</strong>
+        <span>12+ Free &bull; No WiFi Needed</span>
+      </div>
+    </div>
+    <a class="pz-btn pz-btn-play" href="https://play.google.com/store/apps/details?id=com.playzo.app&amp;pcampaignid=web_share" data-playzo-download="true" rel="noopener noreferrer">Get App</a>
+  </div>
+
+  <footer class="pz-footer">
+    <p>&copy; 2026 <strong>Playzo: No WiFi Offline Games</strong>. All rights reserved.</p>
+    <p class="pz-footer-links">
+      <a href="/">Games</a> &bull;
+      <a href="/no-wifi-games.html">50 Free Games</a> &bull;
+      <a href="/guides.html">Game Guides</a> &bull;
+      <a href="/about.html">About Us</a> &bull;
+      <a href="/contact.html">Contact</a> &bull;
+      <a href="/disclaimer.html">Disclaimer</a> &bull;
+      <a href="/privacy.html">Privacy Policy</a> &bull;
+      <a href="/delete-account.html">Delete Account</a> &bull;
+      <a href="/terms.html">Terms of Service</a> &bull;
+      <a href="/vip.html">VIP Pass</a> &bull;
+      <a href="https://play.google.com/store/apps/details?id=com.playzo.app&amp;pcampaignid=web_share" data-playzo-download="true" rel="noopener noreferrer">Download App</a>
+    </p>
+  </footer>
+</body>
+</html>
