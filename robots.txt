@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://im-shaam.github.io/sitemap.xml
+Sitemap: https://im-shaam.github.io/playzo-sitemap.xml
