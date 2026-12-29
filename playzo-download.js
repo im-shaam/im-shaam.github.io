@@ -55,8 +55,8 @@
 })();
 
 /* ==========================================================================
-   PLAYZO NEXT-GEN GAMING WORLD FX & ANIMATION ENGINE
-   Runs automatically on every page (home, 50-games hub, guides, all games)
+   PLAYZO ULTRA-SMOOTH 60-120FPS GAMING FX ENGINE
+   Zero shadowBlur, pre-rendered glow sprites, zero DOM spark churn, GPU only
    ========================================================================== */
 (function () {
   if (window.__pzFxLoaded) return;
@@ -66,52 +66,52 @@
   var isFinePointer = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
   var isMobile = window.innerWidth <= 768;
 
-  var COLORS = ['#00F0FF', '#FFD700', '#A855F7', '#10B981', '#FFFFFF'];
+  var PALETTE = ['#00F0FF', '#FFD700', '#A855F7', '#10B981', '#FFFFFF'];
+
+  // Shared canvas FX queue (burst sparks, shockwave rings, cursor trail)
+  var fxSparks = [];
+  var fxRings = [];
+  var MAX_SPARKS = isMobile ? 40 : 90;
+  var MAX_RINGS = 8;
 
   function rand(min, max) {
     return Math.random() * (max - min) + min;
   }
 
-  function pick(arr) {
-    return arr[Math.floor(Math.random() * arr.length)];
-  }
-
-  /* 1. Burst Sparks Helper */
-  function spawnBurst(x, y, count, radius) {
+  function spawnBurst(x, y, count, speed) {
     if (reducedMotion) return;
-    count = count || 12;
-    radius = radius || 76;
-    var frag = document.createDocumentFragment();
+    count = count || 10;
+    speed = speed || 3.6;
     for (var i = 0; i < count; i++) {
-      var spark = document.createElement('span');
-      spark.className = 'pz-burst-spark';
+      if (fxSparks.length >= MAX_SPARKS) fxSparks.shift();
       var angle = (Math.PI * 2 * i) / count + rand(-0.25, 0.25);
-      var dist = rand(radius * 0.42, radius);
-      var tx = Math.cos(angle) * dist;
-      var ty = Math.sin(angle) * dist;
-      var color = pick(COLORS);
-      var size = rand(4, 7.5);
-      spark.style.left = x + 'px';
-      spark.style.top = y + 'px';
-      spark.style.width = size + 'px';
-      spark.style.height = size + 'px';
-      spark.style.background = color;
-      spark.style.color = color;
-      spark.style.setProperty('--tx', tx.toFixed(1) + 'px');
-      spark.style.setProperty('--ty', ty.toFixed(1) + 'px');
-      spark.addEventListener('animationend', function () {
-        if (this.parentNode) this.parentNode.removeChild(this);
+      var spd = rand(speed * 0.45, speed);
+      fxSparks.push({
+        x: x,
+        y: y,
+        vx: Math.cos(angle) * spd,
+        vy: Math.sin(angle) * spd,
+        life: 1,
+        decay: rand(0.028, 0.048),
+        size: rand(2.2, 4.2),
+        colorIdx: Math.floor(Math.random() * PALETTE.length)
       });
-      frag.appendChild(spark);
     }
-    document.body.appendChild(frag);
+    if (fxRings.length >= MAX_RINGS) fxRings.shift();
+    fxRings.push({
+      x: x,
+      y: y,
+      r: 8,
+      maxR: 72,
+      life: 0.78,
+      color: Math.random() > 0.4 ? '0,240,255' : '255,215,0'
+    });
   }
 
-  /* 2. Inject Cyber-Arcade Backdrop, Scroll Progress Bar, & Warp-to-Top HUD */
+  /* 1. Inject Lightweight Backdrop, GPU Scroll Progress Bar & Warp-to-Top HUD */
   function injectChrome() {
     if (reducedMotion) return;
 
-    // Backdrop with Aurora Orbs + Canvas Starfield + 3D Floor Grid + Scanlines
     if (!document.querySelector('.pz-fx-backdrop')) {
       var backdrop = document.createElement('div');
       backdrop.className = 'pz-fx-backdrop';
@@ -119,14 +119,12 @@
       backdrop.innerHTML =
         '<div class="pz-fx-aurora pz-fx-aurora-1"></div>' +
         '<div class="pz-fx-aurora pz-fx-aurora-2"></div>' +
-        '<div class="pz-fx-aurora pz-fx-aurora-3"></div>' +
         '<canvas id="pz-fx-canvas"></canvas>' +
         '<div class="pz-fx-grid-floor"></div>' +
         '<div class="pz-fx-scanlines"></div>';
       document.body.insertBefore(backdrop, document.body.firstChild);
     }
 
-    // Neon Scroll Progress Laser Bar
     var progressBar = document.querySelector('.pz-scroll-progress');
     if (!progressBar) {
       progressBar = document.createElement('div');
@@ -135,7 +133,6 @@
       document.body.appendChild(progressBar);
     }
 
-    // Warp-to-Top Floating Button with Circular Progress Ring
     var warpBtn = document.querySelector('.pz-warp-top');
     if (!warpBtn) {
       warpBtn = document.createElement('button');
@@ -157,14 +154,13 @@
         '<span class="pz-warp-arrow">&#8593;</span>';
       document.body.appendChild(warpBtn);
 
-      warpBtn.addEventListener('click', function (e) {
+      warpBtn.addEventListener('click', function () {
         var r = warpBtn.getBoundingClientRect();
-        spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 14, 80);
+        spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 12, 4.2);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
 
-    // Scroll Progress + Sticky Nav Morph + Subtle Parallax
     var fillCircle = warpBtn.querySelector('.pz-warp-fill');
     var circumference = 2 * Math.PI * 22;
     if (fillCircle) {
@@ -173,9 +169,9 @@
     }
 
     var nav = document.querySelector('.pz-nav');
-    var aurora1 = document.querySelector('.pz-fx-aurora-1');
-    var aurora2 = document.querySelector('.pz-fx-aurora-2');
     var scrollTicking = false;
+    var navScrolled = false;
+    var warpVisible = false;
 
     function updateScrollUI() {
       scrollTicking = false;
@@ -184,22 +180,20 @@
       var pct = Math.min(1, Math.max(0, scrollTop / docHeight));
 
       if (progressBar) {
-        progressBar.style.width = (pct * 100).toFixed(2) + '%';
+        progressBar.style.transform = 'scaleX(' + pct.toFixed(4) + ')';
       }
       if (fillCircle) {
-        fillCircle.style.strokeDashoffset = (circumference * (1 - pct)).toFixed(2);
+        fillCircle.style.strokeDashoffset = (circumference * (1 - pct)).toFixed(1);
       }
-      if (warpBtn) {
-        if (scrollTop > 320) warpBtn.classList.add('visible');
-        else warpBtn.classList.remove('visible');
+      var shouldShowWarp = scrollTop > 320;
+      if (shouldShowWarp !== warpVisible && warpBtn) {
+        warpVisible = shouldShowWarp;
+        warpBtn.classList.toggle('visible', warpVisible);
       }
-      if (nav) {
-        if (scrollTop > 28) nav.classList.add('pz-nav-scrolled');
-        else nav.classList.remove('pz-nav-scrolled');
-      }
-      if (!isMobile) {
-        if (aurora1) aurora1.style.marginTop = (-scrollTop * 0.06).toFixed(1) + 'px';
-        if (aurora2) aurora2.style.marginTop = (scrollTop * 0.04).toFixed(1) + 'px';
+      var shouldScrollNav = scrollTop > 28;
+      if (shouldScrollNav !== navScrolled && nav) {
+        navScrolled = shouldScrollNav;
+        nav.classList.toggle('pz-nav-scrolled', navScrolled);
       }
     }
 
@@ -212,21 +206,38 @@
     updateScrollUI();
   }
 
-  /* 3. Interactive Neon Constellation & Particle Starfield Canvas */
+  /* 2. Ultra-Fast Pre-Rendered Sprite Canvas (ZERO shadowBlur!) */
   function initCanvas() {
     if (reducedMotion) return;
     var canvas = document.getElementById('pz-fx-canvas');
     if (!canvas || !canvas.getContext) return;
 
-    var ctx = canvas.getContext('2d');
+    var ctx = canvas.getContext('2d', { alpha: true });
     var width = 0;
     var height = 0;
-    var dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var particles = [];
-    var count = isMobile ? 34 : 68;
-    var connectDist = isMobile ? 95 : 138;
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+    var count = isMobile ? 22 : 38;
+    var connectDist = isMobile ? 88 : 118;
+    var connectDistSq = connectDist * connectDist;
     var mouse = { x: -9999, y: -9999, active: false };
+    var lastTrail = 0;
     var rafId = null;
+    var resizeTimer = null;
+
+    // Pre-render soft glowing orb sprites once (hardware-blitted in nanoseconds!)
+    var sprites = PALETTE.map(function (hex) {
+      var off = document.createElement('canvas');
+      off.width = 24;
+      off.height = 24;
+      var octx = off.getContext('2d');
+      var grad = octx.createRadialGradient(12, 12, 0.5, 12, 12, 11);
+      grad.addColorStop(0, '#FFFFFF');
+      grad.addColorStop(0.28, hex);
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      octx.fillStyle = grad;
+      octx.fillRect(0, 0, 24, 24);
+      return off;
+    });
 
     function resize() {
       width = window.innerWidth;
@@ -238,34 +249,50 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function createParticle() {
-      var palette = ['#00F0FF', '#FFD700', '#A855F7', '#10B981', '#E2E8F0'];
-      return {
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: rand(-0.42, 0.42),
-        vy: rand(-0.55, -0.14),
-        r: rand(1.1, 2.8),
-        color: pick(palette),
-        alpha: rand(0.32, 0.88),
-        pulse: rand(0, Math.PI * 2),
-        pulseSpeed: rand(0.02, 0.05)
-      };
-    }
-
+    var particles = [];
     resize();
     for (var i = 0; i < count; i++) {
-      particles.push(createParticle());
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: rand(-0.36, 0.36),
+        vy: rand(-0.46, -0.12),
+        size: rand(11, 20),
+        colorIdx: i % PALETTE.length,
+        alpha: rand(0.45, 0.92),
+        phase: rand(0, Math.PI * 2),
+        phaseSpeed: rand(0.018, 0.04)
+      });
     }
 
-    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('resize', function () {
+      if (resizeTimer) window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(resize, 150);
+    }, { passive: true });
+
     if (isFinePointer) {
-      window.addEventListener('mousemove', function (e) {
+      window.addEventListener('pointermove', function (e) {
         mouse.x = e.clientX;
         mouse.y = e.clientY;
         mouse.active = true;
+
+        var now = performance.now();
+        if (now - lastTrail > 42 && fxSparks.length < MAX_SPARKS) {
+          lastTrail = now;
+          fxSparks.push({
+            x: e.clientX,
+            y: e.clientY,
+            vx: rand(-0.45, 0.45),
+            vy: rand(-0.9, -0.25),
+            life: 0.85,
+            decay: 0.045,
+            size: rand(2, 3.4),
+            colorIdx: Math.random() > 0.45 ? 0 : 1
+          });
+        }
       }, { passive: true });
-      window.addEventListener('mouseleave', function () {
+
+      document.addEventListener('pointerleave', function () {
         mouse.active = false;
       }, { passive: true });
     }
@@ -273,76 +300,95 @@
     function draw() {
       ctx.clearRect(0, 0, width, height);
 
+      // Update & draw ambient constellation lines in one batched path
+      ctx.lineWidth = 0.8;
+      ctx.strokeStyle = 'rgba(0, 240, 255, 0.14)';
+      ctx.beginPath();
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i];
-        p.pulse += p.pulseSpeed;
+        p.phase += p.phaseSpeed;
         p.x += p.vx;
         p.y += p.vy;
 
-        // Subtle mouse energy field deflection
-        if (mouse.active) {
-          var dx = p.x - mouse.x;
-          var dy = p.y - mouse.y;
-          var d = Math.sqrt(dx * dx + dy * dy);
-          if (d < 135 && d > 0.1) {
-            var force = (135 - d) / 135;
-            p.x += (dx / d) * force * 2.1;
-            p.y += (dy / d) * force * 2.1;
-          }
-        }
+        if (p.y < -16) { p.y = height + 14; p.x = Math.random() * width; }
+        if (p.x < -16) p.x = width + 14;
+        if (p.x > width + 16) p.x = -14;
 
-        // Wrap around viewport
-        if (p.y < -12) { p.y = height + 10; p.x = Math.random() * width; }
-        if (p.x < -12) p.x = width + 10;
-        if (p.x > width + 12) p.x = -10;
-
-        // Connections
         for (var j = i + 1; j < particles.length; j++) {
           var q = particles[j];
-          var ddx = p.x - q.x;
-          var ddy = p.y - q.y;
-          var distSq = ddx * ddx + ddy * ddy;
-          if (distSq < connectDist * connectDist) {
-            var dist = Math.sqrt(distSq);
-            var lineAlpha = (1 - dist / connectDist) * 0.22;
-            ctx.beginPath();
+          var dx = p.x - q.x;
+          var dy = p.y - q.y;
+          if (dx * dx + dy * dy < connectDistSq) {
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = 'rgba(0, 240, 255, ' + lineAlpha.toFixed(3) + ')';
-            ctx.lineWidth = 0.85;
-            ctx.stroke();
           }
         }
+      }
+      ctx.stroke();
 
-        // Connect to mouse pointer
-        if (mouse.active) {
-          var mdx = p.x - mouse.x;
-          var mdy = p.y - mouse.y;
-          var mDistSq = mdx * mdx + mdy * mdy;
-          if (mDistSq < 155 * 155) {
-            var mAlpha = (1 - Math.sqrt(mDistSq) / 155) * 0.42;
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = 'rgba(255, 215, 0, ' + mAlpha.toFixed(3) + ')';
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-        }
-
-        // Glowing dot
-        var glowAlpha = p.alpha * (0.7 + 0.3 * Math.sin(p.pulse));
-        ctx.save();
-        ctx.globalAlpha = glowAlpha;
-        ctx.fillStyle = p.color;
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = 10;
+      // Mouse energy lines (batched)
+      if (mouse.active) {
+        ctx.strokeStyle = 'rgba(255, 215, 0, 0.28)';
         ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+        for (var m = 0; m < particles.length; m++) {
+          var mp = particles[m];
+          var mdx = mp.x - mouse.x;
+          var mdy = mp.y - mouse.y;
+          if (mdx * mdx + mdy * mdy < 145 * 145) {
+            ctx.moveTo(mp.x, mp.y);
+            ctx.lineTo(mouse.x, mouse.y);
+          }
+        }
+        ctx.stroke();
       }
 
+      // Draw pre-rendered glow orbs
+      for (var k = 0; k < particles.length; k++) {
+        var pt = particles[k];
+        ctx.globalAlpha = pt.alpha * (0.72 + 0.28 * Math.sin(pt.phase));
+        var hs = pt.size * 0.5;
+        ctx.drawImage(sprites[pt.colorIdx], pt.x - hs, pt.y - hs, pt.size, pt.size);
+      }
+
+      // Draw click shockwave rings
+      if (fxRings.length) {
+        ctx.lineWidth = 2;
+        for (var r = fxRings.length - 1; r >= 0; r--) {
+          var ring = fxRings[r];
+          ring.r += (ring.maxR - ring.r) * 0.14;
+          ring.life -= 0.032;
+          if (ring.life <= 0) {
+            fxRings.splice(r, 1);
+            continue;
+          }
+          ctx.globalAlpha = ring.life;
+          ctx.strokeStyle = 'rgba(' + ring.color + ', 1)';
+          ctx.beginPath();
+          ctx.arc(ring.x, ring.y, ring.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      // Draw burst & cursor sparks (pre-rendered sprite blit!)
+      if (fxSparks.length) {
+        for (var s = fxSparks.length - 1; s >= 0; s--) {
+          var sp = fxSparks[s];
+          sp.x += sp.vx;
+          sp.y += sp.vy;
+          sp.vx *= 0.96;
+          sp.vy *= 0.96;
+          sp.life -= sp.decay;
+          if (sp.life <= 0) {
+            fxSparks.splice(s, 1);
+            continue;
+          }
+          ctx.globalAlpha = sp.life;
+          var ss = sp.size * 4.2;
+          ctx.drawImage(sprites[sp.colorIdx], sp.x - ss * 0.5, sp.y - ss * 0.5, ss, ss);
+        }
+      }
+
+      ctx.globalAlpha = 1;
       rafId = window.requestAnimationFrame(draw);
     }
 
@@ -358,7 +404,7 @@
     rafId = window.requestAnimationFrame(draw);
   }
 
-  /* 4. Hero Logo 3D Orbital Portal + Opening Spark Burst */
+  /* 3. Hero Logo 3D Orbital Portal + Opening Spark Burst */
   function initHeroPortal() {
     var logo = document.querySelector('.pz-hero > .pz-hero-logo');
     if (!logo || logo.parentNode.classList.contains('pz-hero-logo-portal')) return;
@@ -373,18 +419,17 @@
     portal.appendChild(glow);
     portal.appendChild(logo);
 
-    // Cinematic opening shock burst around hero logo!
     if (!reducedMotion) {
       window.setTimeout(function () {
         var r = portal.getBoundingClientRect();
         if (r.top < window.innerHeight && r.bottom > 0) {
-          spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 18, 128);
+          spawnBurst(r.left + r.width / 2, r.top + r.height / 2, 16, 4.6);
         }
-      }, 420);
+      }, 360);
     }
   }
 
-  /* 5. Scroll-Triggered Reveal Choreography */
+  /* 4. Lightweight Scroll-Reveal Choreography */
   function initScrollReveals() {
     document.documentElement.classList.add('pz-fx-ready');
 
@@ -402,8 +447,7 @@
       '.pz-danger-box',
       '.pz-fact',
       '.pz-pc-box',
-      '.pz-author-box',
-      '.pz-table-wrap'
+      '.pz-author-box'
     ];
 
     var nodes = document.querySelectorAll(selectors.join(','));
@@ -412,12 +456,10 @@
     function markRevealed(el) {
       if (el.classList.contains('pz-revealed')) return;
       el.classList.add('pz-revealed');
-      // Release stagger transition so hover 3D tilt reacts immediately
-      var delayStr = el.style.getPropertyValue('--pz-delay') || '0ms';
-      var delayMs = parseInt(delayStr, 10) || 0;
+      var delayMs = parseInt(el.style.getPropertyValue('--pz-delay') || '0', 10) || 0;
       window.setTimeout(function () {
         el.classList.add('pz-reveal-done');
-      }, delayMs + 760);
+      }, delayMs + 580);
     }
 
     var gridCounters = new WeakMap();
@@ -426,11 +468,10 @@
       el.classList.add('pz-reveal-init');
 
       if (el.matches('.pz-card, .pz-related-card, .pz-fact')) {
-        el.classList.add('pz-reveal-tilt');
         var parent = el.parentNode;
         var idx = gridCounters.get(parent) || 0;
         gridCounters.set(parent, idx + 1);
-        el.style.setProperty('--pz-delay', ((idx % 6) * 65) + 'ms');
+        el.style.setProperty('--pz-delay', ((idx % 4) * 55) + 'ms');
       } else if (el.matches('.pz-info-box, .pz-tip-box')) {
         el.classList.add('pz-reveal-from-left');
       }
@@ -443,27 +484,26 @@
 
     var io = new IntersectionObserver(function (entries) {
       for (var i = 0; i < entries.length; i++) {
-        var entry = entries[i];
-        if (entry.isIntersecting) {
-          markRevealed(entry.target);
-          io.unobserve(entry.target);
+        if (entries[i].isIntersecting) {
+          markRevealed(entries[i].target);
+          io.unobserve(entries[i].target);
         }
       }
     }, {
-      rootMargin: '0px 0px -36px 0px',
-      threshold: 0.06
+      rootMargin: '0px 0px -24px 0px',
+      threshold: 0.04
     });
 
     for (var m = 0; m < nodes.length; m++) {
       var rect = nodes[m].getBoundingClientRect();
-      if (rect.top < window.innerHeight * 1.05 && rect.bottom > -20) {
+      if (rect.top < window.innerHeight * 1.08 && rect.bottom > -20) {
         markRevealed(nodes[m]);
       } else {
         io.observe(nodes[m]);
       }
     }
 
-    // Safety net for search/filter on no-wifi-games.html so shown cards never stay hidden
+    // Ensure filtered/searched cards on no-wifi-games.html show immediately
     var gameGrid = document.getElementById('gameGrid');
     if (gameGrid && 'MutationObserver' in window) {
       var mo = new MutationObserver(function (mutations) {
@@ -478,100 +518,53 @@
     }
   }
 
-  /* 6. Interactive 3D Holographic Card Tilt + Spotlight Sheen */
+  /* 5. rAF-Throttled 3D Card Tilt + Spotlight Sheen (Desktop Fine Pointer) */
   function initCardTilt() {
     if (!isFinePointer || reducedMotion) return;
     var cards = document.querySelectorAll('.pz-card, .pz-related-card');
     for (var i = 0; i < cards.length; i++) {
       (function (card) {
+        var ticking = false;
+        var lastEvent = null;
+
         card.addEventListener('pointerenter', function () {
           card.classList.add('pz-tilting');
         });
         card.addEventListener('pointermove', function (e) {
-          var rect = card.getBoundingClientRect();
-          if (!rect.width || !rect.height) return;
-          var x = e.clientX - rect.left;
-          var y = e.clientY - rect.top;
-          var px = x / rect.width;
-          var py = y / rect.height;
-          var rx = (0.5 - py) * 11;
-          var ry = (px - 0.5) * 13;
-          card.style.setProperty('--mx', x.toFixed(1) + 'px');
-          card.style.setProperty('--my', y.toFixed(1) + 'px');
-          card.style.transform =
-            'perspective(900px) translateY(-6px) scale(1.02) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)';
-        });
+          lastEvent = e;
+          if (ticking) return;
+          ticking = true;
+          window.requestAnimationFrame(function () {
+            ticking = false;
+            if (!lastEvent || !card.classList.contains('pz-tilting')) return;
+            var rect = card.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            var x = lastEvent.clientX - rect.left;
+            var y = lastEvent.clientY - rect.top;
+            var rx = (0.5 - y / rect.height) * 9;
+            var ry = (x / rect.width - 0.5) * 10;
+            card.style.setProperty('--mx', x.toFixed(0) + 'px');
+            card.style.setProperty('--my', y.toFixed(0) + 'px');
+            card.style.transform =
+              'perspective(800px) translate3d(0, -5px, 0) rotateX(' + rx.toFixed(1) + 'deg) rotateY(' + ry.toFixed(1) + 'deg)';
+          });
+        }, { passive: true });
         card.addEventListener('pointerleave', function () {
           card.classList.remove('pz-tilting');
+          lastEvent = null;
           card.style.transform = '';
         });
       })(cards[i]);
     }
   }
 
-  /* 7. Magnetic Hover Feel + Press Ripple + Neon Burst on Buttons */
+  /* 6. Canvas Burst & Shockwave on Button Clicks (Zero DOM Churn!) */
   function initButtons() {
     var selector = '.pz-btn, .pz-btn-danger, .pz-filter-btn, .pz-cta-nav';
     document.addEventListener('click', function (e) {
       var btn = e.target.closest ? e.target.closest(selector) : null;
       if (!btn || reducedMotion) return;
-
-      var rect = btn.getBoundingClientRect();
-      var size = Math.max(rect.width, rect.height) * 2.2;
-      var ripple = document.createElement('span');
-      ripple.className = 'pz-ripple';
-      ripple.style.width = size + 'px';
-      ripple.style.height = size + 'px';
-      ripple.style.left = (e.clientX - rect.left) + 'px';
-      ripple.style.top = (e.clientY - rect.top) + 'px';
-      btn.appendChild(ripple);
-      ripple.addEventListener('animationend', function () {
-        if (ripple.parentNode) ripple.parentNode.removeChild(ripple);
-      });
-
-      spawnBurst(e.clientX, e.clientY, 10, 62);
-    });
-
-    if (!isFinePointer || reducedMotion) return;
-    var magnetic = document.querySelectorAll('.pz-btn, .pz-cta-nav');
-    for (var i = 0; i < magnetic.length; i++) {
-      (function (el) {
-        el.addEventListener('pointermove', function (e) {
-          var rect = el.getBoundingClientRect();
-          var dx = (e.clientX - (rect.left + rect.width / 2)) * 0.14;
-          var dy = (e.clientY - (rect.top + rect.height / 2)) * 0.18;
-          el.style.transform = 'translate3d(' + dx.toFixed(1) + 'px, ' + (dy - 3).toFixed(1) + 'px, 0) scale(1.03)';
-        });
-        el.addEventListener('pointerleave', function () {
-          el.style.transform = '';
-        });
-      })(magnetic[i]);
-    }
-  }
-
-  /* 8. Subtle Neon Cursor Sparkle Trail (Desktop Fine Pointer Only) */
-  function initCursorTrail() {
-    if (!isFinePointer || reducedMotion) return;
-    var last = 0;
-    document.addEventListener('pointermove', function (e) {
-      var now = performance.now();
-      if (now - last < 58) return;
-      last = now;
-
-      var spark = document.createElement('span');
-      spark.className = 'pz-cursor-spark';
-      var color = Math.random() > 0.45 ? '#00F0FF' : '#FFD700';
-      var size = rand(3.5, 6);
-      spark.style.left = e.clientX + 'px';
-      spark.style.top = e.clientY + 'px';
-      spark.style.width = size + 'px';
-      spark.style.height = size + 'px';
-      spark.style.background = color;
-      spark.style.color = color;
-      spark.addEventListener('animationend', function () {
-        if (spark.parentNode) spark.parentNode.removeChild(spark);
-      });
-      document.body.appendChild(spark);
+      spawnBurst(e.clientX, e.clientY, 10, 3.6);
     }, { passive: true });
   }
 
@@ -582,7 +575,6 @@
     initScrollReveals();
     initCardTilt();
     initButtons();
-    initCursorTrail();
   }
 
   if (document.readyState === 'loading') {
